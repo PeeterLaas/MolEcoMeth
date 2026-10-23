@@ -95,28 +95,22 @@ an Apps Script collects the replies into a Google Sheet. A GitHub-based system
 something done every week. Do not rebuild it; the site only says that
 attendance is counted from the task replies.
 
-### Seminar registration: issue form → CSV → website
+### Seminar registration is not in this repository either
 
-An issue opened from `.github/ISSUE_TEMPLATE/seminar.yml` carries the `seminar`
-label, which triggers `.github/workflows/issue-forms.yml` to run
-`tools/seminar_bot.py`. The bot appends a row to `seminars/registrations.csv`,
-hands its reply back through `finish()` (writes `comment`/`close` as step
-outputs), and the workflow commits, pulls-rebases-pushes with retries, comments
-and closes. `concurrency: course-data` serialises the runs.
+The seminar plan lives in a shared Google Sheet ("Seminaride kava"): three
+Friday sessions, seven named slots each, students type their own paper title
+into the row that already carries their name. `seminars/index.qmd` links it and
+nothing more — there is no register on the site to keep in sync.
 
-`tools/issue_form.py` is the shared layer: issue-form body parsing (`### Label`
-headings, `_No response_` for empty), CSV append that preserves header order,
-and `finish()`.
+A GitHub-based system (issue form, `tools/seminar_bot.py`, a bot-written
+`seminars/registrations.csv`) existed until 2026-10-23 and was removed for the
+same reason as the attendance system: too much GitHub for something done once.
+It had also never worked in production — GitHub applies an issue form's labels
+only if they already exist, the `seminar` label was never created, so every run
+skipped. Do not rebuild it.
 
-- **The `seminar` label must exist in the repository.** GitHub applies an issue
-  form's labels only if they already exist; otherwise the issue arrives
-  unlabelled and the workflow silently skips it.
-- The form's field labels stay English, because `parse_fields()` looks values up
-  by label (`your name`, `paper title`, `doi or url`) and renaming one breaks
-  every submission.
-- `seminars/registrations.csv` is bot-written. When editing it from a script,
-  write with `lineterminator="\n"`: Python's `csv` defaults to CRLF and turns a
-  one-cell edit into a whole-file diff.
+What students still do on GitHub is upload slides, as a pull request into
+`seminars/slides/`.
 
 ### Student write access
 
@@ -142,7 +136,7 @@ arrives by pull request.
   it links each image to a file on disk, and `self-contained: true` means the
   image is inlined and no such file is published, so the link is dead.
 - **A `.qmd` runs from its own directory.** `seminars/index.qmd` sources
-  `../R/course.R` and reads `registrations.csv`; top-level pages use `R/course.R`
+  `../R/course.R`; top-level pages use `R/course.R`
   and `data/…`.
 - **Styling** is two SCSS files sharing the Tallinn University red `#990000`:
   `css/site.scss` (website) and `css/lectures.scss` (decks).

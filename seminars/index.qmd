@@ -1,7 +1,7 @@
 ---
 title: "🎤 Seminarid"
-subtitle: "Broneeri artikkel, esita see, jaga oma slaide"
-# Loeb CSV-d, mida robotid uuendavad; ei tohi tulla freeze-vahemälust.
+subtitle: "Vali artikkel, esita see, jaga oma slaide"
+# Loeb ajakava CSV-d, nii et see ei tohi tulla freeze-vahemälust.
 execute:
   freeze: false
 ---
@@ -10,80 +10,49 @@ execute:
 #| label: setup
 #| include: false
 library(dplyr)
-library(readr)
-library(knitr)
 source("../R/course.R")
 
-repo  <- course_meta("course-repo")
-regs  <- read_csv("registrations.csv", show_col_types = FALSE,
-                  col_types = cols(.default = col_character()))
+repo <- course_meta("course-repo")
 
 seminar_dates <- course_schedule() |> filter(kind == "Seminar") |> pull(date)
 
-claim_issue <- paste0(repo, "/issues/new?template=seminar.yml")
-slides_dir  <- "slides"
-
-# Registreering loetakse "esitatuks", kui vastav fail on jõudnud kausta slides/.
-have_file <- function(f) !is.na(f) && nzchar(f) && file.exists(file.path(slides_dir, f))
+# Seminaride kava elab Google Drive'is, mitte selles repositooriumis.
+kava_url <- "https://docs.google.com/spreadsheets/d/1JlQDwtO5MdrGJ0ZAq1L4cCaWvduHPv3RyHqYF1OmTVE/edit?usp=sharing"
 ```
 
-Igaüks teist esitab **ühe teadusartikli**: **15 minutit koos küsimustega**,
+Igaüks teist esitab **ühe teadusartikli**: **12 minutit koos küsimustega**,
 eesti keeles. Seminarid toimuvad **`r et_session_list(seminar_dates)`** ja
-igal neist reedest esineb kuus inimest. See annab **25% aine hindest ja
+igal neist reedest esineb **seitse inimest**. See annab **25% aine hindest ja
 hinnatakse arvestatud / mittearvestatud** — optimeerida ei ole midagi, seega
 vali artikkel, mis vaidleb selle üle, *kuidas tõendus tekkis*, mitte ainult
 selle üle, mis leiti. See on metoodikaseminar.
 
-[📝 Broneeri artikkel](`r claim_issue`){.cta}
+[📅 Ava seminaride kava](`r kava_url`){.cta}
 [📤 Esita oma slaidid](#submitting-your-slides){.cta .ghost}
 
-# 1. Broneeri artikkel
+# 1. Vali oma artikkel
 
-Ava registreerimisvorm ning anna pealkiri ja DOI või URL. Robot kontrollib, et
-keegi poleks seda artiklit juba broneerinud, lisab rea faili
-`registrations.csv` ja sulgeb issue kinnitusega. **Kes ees, see mees** — kui
-kaks inimest broneerivad sama artikli, võidab varasem issue ja teisel palutakse
-uus valida.
+Seminaride kava on **jagatud Google Drive'i tabelis**: igal kolmel reedel on
+seitse kohta ja sinu nimi on juba ühe taga.
 
-Enne broneerimist vaata allolevat tabelit ja sirvi ajakirju, mida soovitab
-[materjalide leht](../materials.qmd).
+[📅 Seminaride kava](`r kava_url`)
 
-# 2. Register
+Tee seal kaks asja:
 
-```{r}
-#| label: register
-#| echo: false
-#| results: asis
+1.  Otsi üles oma nimi ja vaata, **millisel reedel** sa esined.
+2.  Kirjuta veergu *Pealkiri* oma artikli pealkiri. Õppejõud märgib veergu
+    *Artikkel sobib*, kas valik läheb arvesse.
 
-if (nrow(regs) == 0) {
-  cat("Veel ei ole midagi broneeritud — tabel täitub, kui registreerimised saabuvad.\n")
-} else {
-  regs |>
-    mutate(
-      Artikkel = ifelse(
-        is.na(paper_doi_or_url) | paper_doi_or_url == "",
-        paper_title,
-        sprintf("[%s](%s)", paper_title, paper_doi_or_url)
-      ),
-      Slaidid = vapply(slides_file, function(f) {
-        if (have_file(f)) sprintf("[⬇ %s](%s/%s)", f, slides_dir, f) else "—"
-      }, character(1))
-    ) |>
-    transmute(
-      Üliõpilane = ifelse(is.na(student_name) | student_name == "",
-                          github_user, student_name),
-      GitHub = paste0("@", github_user),
-      Artikkel,
-      Kuupäev = ifelse(is.na(presentation_date) | presentation_date == "",
-                       "aeg lahtine", presentation_date),
-      Slaidid
-    ) |>
-    kable() |>
-    print()
-}
-```
+**Kes ees, see mees** — kaks inimest ei saa esitada sama artiklit, nii et
+vaata enne kirjutamist, mis juba kirjas on. Artikli otsimisel aitavad
+ajakirjad, mida soovitab [materjalide leht](../materials.qmd).
 
-# 3. Slaidide esitamine {#submitting-your-slides}
+::: {.callout-note}
+Kui sa oma nime kavast ei leia või pead kuupäeva vahetama, kirjuta
+õppejõule — ridade ümbertõstmine tabelis ise ajab teiste plaani sassi.
+:::
+
+# 2. Slaidide esitamine {#submitting-your-slides}
 
 Slaidid lähevad selle repositooriumi kausta `seminars/slides/`, **pull
 request'ina**. Sobib ükskõik milline neist kolmest vormingust:
@@ -92,7 +61,7 @@ request'ina**. Sobib ükskõik milline neist kolmest vormingust:
 |---|---|---|
 | PDF | `.pdf` | Kõige kindlam — näeb kõikjal ühesugune välja |
 | PowerPoint | `.pptx` | Sobib; ebatavaliste fontide korral ekspordi ka PDF |
-| Quarto | `.qmd` | Teretulnud ja kõige reprodutseeritavam. See lingitakse allalaadimiseks, sait ei renderda seda |
+| Quarto | `.qmd` | Teretulnud ja kõige reprodutseeritavam. Sait seda ei renderda — fail jääb repositooriumisse |
 
 Nimeta fail `githubikasutajanimi-luhikeartiklipealkiri.pdf` — näiteks
 `jsmith-edna-detection-limits.pdf`.
@@ -102,8 +71,6 @@ Nimeta fail `githubikasutajanimi-luhikeartiklipealkiri.pdf` — näiteks
 1. Mine repositooriumis kausta [`seminars/slides/`](`r paste0(repo, "/tree/main/seminars/slides")`).
 2. **Add file → Upload files**, lohista oma slaidid sisse.
 3. Vali **Create a new branch and start a pull request**, seejärel **Propose changes**.
-4. Lisa samas pull request'is faili nimi ka oma rea veergu `slides_file` failis
-   `registrations.csv`.
 
 ### Gitiga
 
@@ -112,7 +79,6 @@ git clone https://github.com/peeterlaas/MolEcoMeth.git
 cd MolEcoMeth
 git checkout -b slides-sinunimi
 cp ~/Desktop/sinunimi-sinuartikkel.pdf seminars/slides/
-# lisa faili nimi oma reale failis seminars/registrations.csv
 git add seminars/
 git commit -m "Add seminar slides for <artikkel>"
 git push -u origin slides-sinunimi
@@ -145,8 +111,8 @@ seda hinnata.
   Nimeta see ja ütle, mida sa ise teisiti oleksid teinud.
 - **Ülekanne** — kus mujal see meetod töötab ja kus see katki läheks?
 
-Kuus ettekannet täidavad terve 90-minutilise tunni, nii et 15 minutit on
-tõesti 15 minutit: arvesta küsimuste jaoks aega sellest sees, mitte selle
+Seitse ettekannet täidavad terve 90-minutilise tunni, nii et 12 minutit on
+tõesti 12 minutit: arvesta küsimuste jaoks aega sellest sees, mitte selle
 järel. Slaidid peavad olema loetavad ruumi tagumisest otsast: vähe sõnu, üks
 mõte slaidi kohta ja artikli võtmejoonis piisavalt suur, et seda saaks
 tegelikult tõlgendada.

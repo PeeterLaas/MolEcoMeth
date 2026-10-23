@@ -128,8 +128,8 @@ olema.
 
 | Komponent | Osakaal | Kuidas hinnatakse |
 |---|---:|---|
-| Seminariettekanne | 25% | Arvestatud / mittearvestatud — üks teadusartikkel, 15 minutit, esitatakse rühmale ühel seminarireedel nädalatel 10–13 |
-| Praktiline laboritöö | 25% | Kolm praktikumi nädalatel 14–16 ja nende põhjal esitatud töö |
+| Seminariettekanne | 25% | Arvestatud / mittearvestatud — üks teadusartikkel, esitatakse rühmale ühel seminarireedel nädalatel 10–12 |
+| Praktiline laboritöö | 25% | Kolm praktikumi nädalatel 13–15 ja nende põhjal esitatud töö |
 | Suuline eksam | 50% | Vestlus aine materjali üle eksamisessioonil |
 
 ### Seminar on arvestatud või mittearvestatud
@@ -182,16 +182,16 @@ parameetrivalikud ja iga kõrvalekalde kavandatud töövoost.
 
 # 10. Töökoormuse mudel
 
-Semester koosneb viieteistkümnest iganädalasest kohtumisest ja ühest
+Semester koosneb neljateistkümnest iganädalasest kohtumisest ja ühest
 lisapraktikumist; 9. õppenädalal on Tallinna Ülikoolis õppetööst vaba nädal
-ja loengut ei toimu:
+ja loengut ei toimu. Õppetöö lõpeb 15. õppenädalal:
 
 | Tegevus | Kordi | Millal |
 |---|---:|---|
 | Loengud ja demonstratsioonid | 8 | Nädalad 1–8 |
 | Ettevalmistav / sissejuhatav praktikum | 1 | Nädal 7, lisaks loengule |
-| Üliõpilaste seminariettekanded | 4 | Nädalad 10–13, kuus ettekannet korraga |
-| Laboripraktikumid | 3 | Nädalad 14–16 |
+| Üliõpilaste seminariettekanded | 3 | Nädalad 10–12, seitse ettekannet korraga |
+| Laboripraktikumid | 3 | Nädalad 13–15 |
 | Suuline eksam | — | Eksamisessioon |
 
 Iseseisev töö on iga loengu lugemismaterjal, ühe seminariartikli

@@ -19,7 +19,7 @@ arutluskäigus: mis molekul *on*, mida me temaga *teha* saame, mida genoom
 - info liikumine: replikatsioon, mutatsioon, reparatsioon, rekombinatsioon, transkriptsioon, translatsioon ja regulatsioon;
 - proovi esinduslikkus, säilitamine, ekstraktsioon, kvantifitseerimine, inhibitsioon ja saastumine.
 
-*Nädalad 1–2, ettevalmistav praktikum nädalal 7 ning praktikumiplokk nädalatel 14–16. Slaidid:*
+*Nädalad 1–2, ettevalmistav praktikum nädalal 7 ning praktikumiplokk nädalatel 13–15. Slaidid:*
 [Sissejuhatus](lectures/introduction.html) ·
 [Elu kood](lectures/code_of_life.html)
 

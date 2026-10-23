@@ -97,3 +97,9 @@ et_session_list <- function(dates, times = NA_character_) {
   times <- rep_len(times, length(dates))
   et_join(paste0(format(dates, "%d.%m"), ifelse(is.na(times), "", paste0(" kell ", times))))
 }
+
+# 2 → "kaks". Väikesed arvud käivad tekstis sõnaga; suuremad jäävad numbriks,
+# sest ajakavas neid ette ei tule.
+ET_ARVUD <- c("üks", "kaks", "kolm", "neli", "viis",
+              "kuus", "seitse", "kaheksa", "üheksa", "kümme")
+et_arv <- function(n) if (n >= 1 && n <= length(ET_ARVUD)) ET_ARVUD[n] else as.character(n)

@@ -12,7 +12,7 @@ register.
 
 | | |
 |---|---|
-| **Broneerid oma seminariartikli** | [Ava registreerimisvorm](../../issues/new?template=seminar.yml) — kes ees, see mees |
+| **Valid oma seminariartikli** | Kirjuta pealkiri jagatud [seminaride kavasse](https://docs.google.com/spreadsheets/d/1JlQDwtO5MdrGJ0ZAq1L4cCaWvduHPv3RyHqYF1OmTVE/edit?usp=sharing) — kes ees, see mees |
 | **Jagad oma seminari slaide** | Pull request, mis lisab su faili kausta [`seminars/slides/`](seminars/slides) — PDF, PPTX või QMD |
 | **Annad probleemist teada** | [Ava tavaline issue](../../issues/new) |
 

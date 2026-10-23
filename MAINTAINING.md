@@ -4,7 +4,7 @@ Notes for whoever is running MLB7052.LT. Students want
 [README.md](README.md) and the [website](https://peeterlaas.github.io/MolEcoMeth/)
 instead.
 
-The repository is the course: slides, schedule and seminar register all live
+The repository is the course: slides, schedule and seminar page all live
 here, and the published site is a rendering of it. Attendance does not — see
 [Attendance](#attendance) below.
 
@@ -17,15 +17,14 @@ schedule.qmd         week-by-week plan, dates derived from _quarto.yml
 topics.qmd           the four blocks, and which method answers which question
 materials.qmd        books, software, databases, datasets
 seminars/
-  index.qmd          seminar register and submission instructions
-  registrations.csv  written by the seminar bot
+  index.qmd          seminar plan link and slide submission instructions
   slides/            student uploads (linked, never rendered)
 lectures/            the six revealjs decks
 data/
   schedule.csv       the teaching plan, one row per topic
 assets/              lecture figures and logos
 css/                 site.scss (website) and lectures.scss (decks)
-tools/               the seminar-registration bot
+tools/               deck helper scripts (fit-slides, zoom-figures)
 ```
 
 ## Day to day
@@ -57,7 +56,7 @@ Two scripts are injected into every deck from `lectures/_metadata.yml`:
 decks so they pick it up — `./update.sh` does that.
 
 The three data-driven pages (home, schedule, seminars) set `freeze: false`,
-because they must pick up CSV changes the seminar bot makes.
+because they must pick up changes to data/schedule.csv.
 
 ## Setting up the GitHub side
 
@@ -106,14 +105,23 @@ workflows on their own branch. If that matters for your setup, give students
 **Read** instead and have them work from forks — the same workflows still run as
 checks, and you merge by hand.
 
-Read access alone is enough for claiming a seminar paper, since that is an
-issue form. Only uploading slides needs write or a fork.
+Choosing a seminar paper happens in the shared Google Sheet, not on GitHub.
+Only uploading slides needs write access or a fork.
 
-### 4. Create the `seminar` label
+## Seminars
 
-Issues → Labels → New label, named exactly `seminar`. GitHub applies an issue
-form's labels only if they already exist, so without it every registration
-arrives unlabelled and the bot never runs.
+The seminar plan is a shared Google Sheet, "Seminaride kava": three Friday
+sessions, seven named slots each, students fill in their own paper title.
+`seminars/index.qmd` links it and keeps no copy, so there is nothing to sync.
+
+The sheet is shared as *anyone with the link can edit* and the course site is
+public, so the link is crawlable and so are the students' names. Narrowing the
+sharing to view-only, or to the university domain, costs the students nothing —
+they only need to read their slot once the titles are in.
+
+A GitHub issue form and a bot did this until 2026-10-23. They are in the
+history, and they never ran in production: the `seminar` label they depended on
+was never created, so every registration arrived unlabelled and was skipped.
 
 ## Attendance
 

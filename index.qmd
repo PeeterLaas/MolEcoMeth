@@ -40,7 +40,7 @@ jooksul järgib kursus üht ja sama arutlusahelat:
    repositooriumi lisada.
 2. Loe läbi, [kuidas seminarid käivad](seminars/index.qmd), ja hakka artiklit
    otsima. Registreerimine käib "kes ees, see mees" põhimõttel; seminarid
-   toimuvad `r et_session_list(seminars$date)`, kuus ettekannet korraga.
+   toimuvad `r et_session_list(seminars$date)`, seitse ettekannet korraga.
 :::
 
 # Millest see kursus räägib
@@ -123,7 +123,7 @@ repositooriumi.
 |---|---|---|
 | Näha, mis tulemas on | [Ajakava](schedule.qmd) | Nädalate kaupa plaan koos linkidega slaididele |
 | Lugeda slaide | [Loengud](#lectures) | Avanevad brauseris, midagi alla laadida pole vaja |
-| Broneerida artikkel seminariks | [Seminarid](seminars/index.qmd) | Ava issue; robot lisab su tabelisse |
+| Valida artikkel seminariks | [Seminarid](seminars/index.qmd) | Kirjuta pealkiri jagatud kavasse |
 | Jagada oma seminari slaide | [Seminarid](seminars/index.qmd) | Pull request PDF-i, PPTX-i või QMD-failiga |
 | Leida lugemist või tööriista | [Materjalid](materials.qmd) | Raamatud, tarkvara, andmebaasid, andmestikud |
 

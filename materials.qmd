@@ -64,4 +64,5 @@ seminar räägib sellest, kuidas tõendus tekkis. Head jahimaad:
 - *Methods in Ecology and Evolution*
 - *Nucleic Acids Research* — pigem meetodi enda kui selle rakenduse pärast
 
-Kuidas artiklit broneerida, on kirjas [seminaride lehel](seminars/index.qmd).
+Kuidas oma artikkel valida ja kavasse kirjutada, on kirjas
+[seminaride lehel](seminars/index.qmd).

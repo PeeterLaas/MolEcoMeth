@@ -119,12 +119,9 @@ schedule |>
 | **Ülesanne** | Vasta tunni ülesandele — vastuste põhjal arvestatakse kohalolekut, mille vastu suulist eksamit mõõdetakse |
 
 Semestri teine pool on teistsugune. [Seminariettekanded](seminars/index.qmd)
-toimuvad `r et_session_list(seminars$date)`, kuus ettekannet korraga.
+toimuvad `r et_session_list(seminars$date)`, seitse ettekannet korraga.
 Laboripraktikumid toimuvad `r et_session_list(practicals$date, practicals$time)`:
-esimene neist on ettevalmistav, kolm viimast moodustavad praktikumiploki —
-proovivõtt ja ekstraktsioon, seejärel amplifikatsioon ja sekveneerimine, seejärel
-analüüs ja kokkuvõtte kirjutamine. Praktikumiplokk annab 25% hindest; ülejäänu
-on kirjas [ainekavas](syllabus.qmd#assessment).
+esimene neist on ettevalmistav, ülejäänud `r et_arv(nrow(practicals) - 1)` moodustavad praktikumiploki — proovivõtt ja ekstraktsioon, seejärel amplifikatsioon ja sekveneerimine, seejärel analüüs ja kokkuvõtte kirjutamine. Praktikumiplokk annab 25% hindest; ülejäänu on kirjas [ainekavas](syllabus.qmd#assessment).
 
 # Muudatused
 

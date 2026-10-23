@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Course website
     url: https://peeterlaas.github.io/MolEcoMeth
-    about: Schedule, slides and the seminar register.
+    about: Schedule, slides and the seminar plan.
   - name: Ask the lecturer
     url: mailto:peeter.laas@ut.ee
-    about: Anything that is not a seminar registration.
+    about: Anything at all — seminar slots are arranged in the shared sheet, not here.
